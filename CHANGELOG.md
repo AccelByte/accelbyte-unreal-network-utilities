@@ -2,6 +2,16 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+### [5.1.1](https://bitbucket.org/accelbyte/justice-ue4-network-utilities-plugin/branches/compare/5.1.1%0D5.1.0) (2026-12-01)
+
+
+### Bug Fixes
+
+* **p2p:** rebuild libjuice on all 8 platforms so a failed committed pair never stalls nomination (AAX-4187) ([e7d238b](https://bitbucket.org/accelbyte/justice-ue4-network-utilities-plugin/commits/e7d238b80b329dc36ad86b2d548f793c889d40ac))
+* **p2p:** rebuild libjuice on all 8 platforms with the commit-once, minimum-sample selection fix (AAX-4187) ([0b03b52](https://bitbucket.org/accelbyte/justice-ue4-network-utilities-plugin/commits/0b03b523cef8a1800a4470964e80b6ac93a27e2e))
+* **p2p:** rebuild libjuice on all 8 platforms with the idle CPU spin fix (AAX-4187) ([f90b624](https://bitbucket.org/accelbyte/justice-ue4-network-utilities-plugin/commits/f90b6245497d29fa5d2de4672c01ba66c576fe9b))
+* **p2p:** rebuild libjuice on all 8 platforms with the latency selection hotfix (AAX-4187) ([00bdf1a](https://bitbucket.org/accelbyte/justice-ue4-network-utilities-plugin/commits/00bdf1a237d08b9080b4951a345a6587a6248195))
+
 ## [5.1.0](https://bitbucket.org/accelbyte/justice-ue4-network-utilities-plugin/branches/compare/5.1.0%0D5.0.8) (2026-09-08)
 
 

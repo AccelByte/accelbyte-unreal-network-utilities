@@ -42,9 +42,9 @@ enum class EAccelBytePeerStatus : uint8
 struct FAccelByteP2PConnectionStats
 {
 	int32 RttMs = -1;         // EWMA RTT in ms; -1 if unmeasured
-	int32 LossPercent = -1;   // packet loss %; -1 if no probes were sent
-	int32 ProbesSent = 0;     // measurement probes sent (sample size)
-	int32 ProbesReceived = 0; // probe responses received
+	int32 LossPercent = -1;   // packet loss % on the selected route; -1 until a probe is answered or times out
+	int32 ProbesSent = 0;     // measurement probes sent on the route (sample size)
+	int32 ProbesReceived = 0; // probe responses received on the route
 
 	bool HasMeasurement() const { return RttMs >= 0; }
 };

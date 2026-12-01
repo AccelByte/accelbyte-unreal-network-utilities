@@ -104,7 +104,9 @@ typedef struct juice_config {
 	// Latency-based selection (opt-in): nominate the candidate pair with the lowest measured
 	// RTT instead of the highest type-priority pair. Default (false) preserves standard ICE.
 	bool latency_based_selection;
-	int latency_selection_window_ms; // window to collect competitor RTTs; 0 = default
+	// Minimum time to measure competing pairs after the first one connects (0 = 600 ms). The choice
+	// can come up to 2400 ms later, until every pair has 12 answered or timed-out probes.
+	int latency_selection_window_ms;
 
 } juice_config_t;
 
@@ -125,11 +127,13 @@ JUICE_EXPORT int juice_get_selected_addresses(juice_agent_t *agent, char *local,
                                               char *remote, size_t remote_size);
 
 // Connection-quality stats for the selected candidate pair (latency-based selection).
+// Probe counts and loss cover every candidate pair on the selected route (same local socket or
+// relay, same remote address), since those pairs share every packet's fate.
 typedef struct juice_selected_stats {
 	int rtt_ms;          // EWMA RTT of the selected pair in ms; -1 if unmeasured
-	int loss_percent;    // measured packet loss %; -1 if no probes were sent
-	int probes_sent;     // measurement probes sent (sample size)
-	int probes_received; // probe responses received
+	int loss_percent;    // measured packet loss %; -1 until a probe is answered or times out
+	int probes_sent;     // measurement probes sent on the route (sample size)
+	int probes_received; // probe responses received on the route
 } juice_selected_stats_t;
 
 JUICE_EXPORT int juice_get_selected_stats(juice_agent_t *agent, juice_selected_stats_t *stats);

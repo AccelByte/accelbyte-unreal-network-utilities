@@ -428,9 +428,9 @@ void AccelByteJuice::JuiceStateChanged(juice_state_t State)
 	}
 	else if(State == JUICE_STATE_COMPLETED)
 	{
-		// Latency-based selection finalizes the chosen pair at window close (COMPLETED), which may
-		// differ from the first-connected pair. Log the final connection type + measured RTT/loss
-		// for diagnostics (telemetry).
+		// Latency-based selection commits to a pair once it has measured every path (COMPLETED),
+		// which may differ from the first-connected pair. Log the final connection type + measured
+		// RTT/loss for diagnostics (telemetry).
 		const EP2PConnectionType FinalType = GetP2PConnectionType();
 		juice_selected_stats_t Stats;
 		if (juice_get_selected_stats(JuiceAgent, &Stats) == JUICE_ERR_SUCCESS && Stats.rtt_ms >= 0)
