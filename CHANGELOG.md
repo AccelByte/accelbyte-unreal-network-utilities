@@ -2,6 +2,8 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+### [5.1.2](https://bitbucket.org/accelbyte/justice-ue4-network-utilities-plugin/branches/compare/5.1.2%0D5.1.1) (2026-12-09)
+
 ### [5.1.1](https://bitbucket.org/accelbyte/justice-ue4-network-utilities-plugin/branches/compare/5.1.1%0D5.1.0) (2026-12-01)
 
 

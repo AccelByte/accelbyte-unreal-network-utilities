@@ -96,6 +96,9 @@ public:
 private:
 	// instance of the Juice agent, will handle the ICE connection
 	juice_agent_t *JuiceAgent = nullptr;
+#if PLATFORM_LINUX
+	TAtomic<uint64> JuiceAgentGeneration{0};
+#endif
 	// config for the Juice instance
 	juice_config_t JuiceConfig;
 

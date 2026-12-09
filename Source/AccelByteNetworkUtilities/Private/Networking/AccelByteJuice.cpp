@@ -160,6 +160,9 @@ void AccelByteJuice::ClosePeerConnection()
 	{
 		juice_agent_t* ToDestroy = JuiceAgent;
 		JuiceAgent = nullptr;
+#if PLATFORM_LINUX
+		++JuiceAgentGeneration;
+#endif
 		juice_destroy(ToDestroy);		
 	}
 }
@@ -211,6 +214,9 @@ void AccelByteJuice::CreatePeerConnection(const FString& Host, const FString &Us
 	JuiceConfig.local_port_range_begin = 10000;
 	JuiceConfig.local_port_range_end = 10100;
 #endif
+#if PLATFORM_LINUX
+	++JuiceAgentGeneration;
+#endif
 	JuiceAgent = juice_create(&JuiceConfig);
 
 	SetupLocalDescription();
@@ -229,7 +235,23 @@ void AccelByteJuice::SetupCallback()
 		AccelByteJuice* Owner = static_cast<AccelByteJuice*>(user_ptr);
 		if(Owner != nullptr)
 		{
+#if PLATFORM_LINUX
+			// libjuice holds its connection lock during this callback. The state
+			// handler queries the selected pair and must run outside that lock.
+			const TWeakPtr<AccelByteJuice, ESPMode::ThreadSafe> WeakOwner = Owner->AsShared();
+			const uint64 Generation = Owner->JuiceAgentGeneration.Load();
+			AsyncTask(ENamedThreads::GameThread, [WeakOwner, agent, state, Generation]()
+			{
+				const TSharedPtr<AccelByteJuice, ESPMode::ThreadSafe> Connection = WeakOwner.Pin();
+				if (Connection.IsValid() && Connection->JuiceAgent == agent
+					&& Connection->JuiceAgentGeneration.Load() == Generation)
+				{
+					Connection->JuiceStateChanged(state);
+				}
+			});
+#else
 			Owner->JuiceStateChanged(state);
+#endif
 		}
 	};
 	JuiceConfig.cb_candidate = [](juice_agent_t *agent, const char *sdp, void *user_ptr)
